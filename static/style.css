@@ -1,0 +1,490 @@
+/* ============================================================
+   NewsSemanticSearch — design tokens
+   Concept: "radar ngữ nghĩa" — nền indigo-navy như bầu trời đêm,
+   hai accent (amber = tin tức/ấm, cyan = vector/ngữ nghĩa) thay vì
+   1 accent đơn, và một "match gauge" hình vòng cung thay cho badge
+   phần trăm thường thấy — biểu diễn trực quan độ gần trong không
+   gian vector.
+   ============================================================ */
+
+:root {
+    /* Màu nền */
+    --bg-base: #0F1326;
+    --bg-surface: #161B36;
+    --bg-elevated: #1E2444;
+    --bg-input: #11152A;
+
+    /* Màu chữ */
+    --ink-primary: #F1F1EC;
+    --ink-secondary: #C7CCE6;
+    --ink-muted: #8A91B8;
+
+    /* Accent */
+    --accent-amber: #FFB648;
+    --accent-amber-soft: rgba(255, 182, 72, 0.16);
+    --accent-cyan: #5EEAD4;
+    --accent-cyan-soft: rgba(94, 234, 212, 0.16);
+    --accent-danger: #FF8B8B;
+
+    /* Viền / phân lớp */
+    --hairline: rgba(241, 241, 236, 0.09);
+    --hairline-strong: rgba(241, 241, 236, 0.16);
+    --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.65);
+
+    /* Typography */
+    --font-display: "Fraunces", "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+    /* Layout */
+    --container-w: 880px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+}
+
+@media (prefers-color-scheme: light) {
+    /* Trang được thiết kế chủ đích cho nền tối; giữ nguyên token
+       để đảm bảo độ tương phản & nhận diện thương hiệu nhất quán. */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(120% 140% at 18% -10%, #1B2150 0%, var(--bg-base) 55%);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: var(--container-w);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+.site-header {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 0 38%, var(--accent-cyan-soft) 38% 60%, transparent 60% 100%),
+        radial-gradient(circle at 50% 50%, transparent 0 64%, var(--accent-amber-soft) 64% 86%, transparent 86% 100%);
+    border: 1px solid var(--hairline-strong);
+}
+
+.brand-mark-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 0 4px var(--accent-cyan-soft);
+}
+
+.brand-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: -0.01em;
+}
+
+.brand-title span {
+    color: var(--accent-amber);
+}
+
+.brand-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+}
+
+#corpus-count {
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------
+   Search panel
+   ------------------------------------------------------------ */
+.search-panel {
+    margin: 36px 0 8px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 6px 8px 6px 18px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.search-bar:focus-within {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 4px var(--accent-cyan-soft);
+}
+
+.search-icon {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+}
+
+#search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 14px 0;
+}
+
+#search-input::placeholder {
+    color: var(--ink-muted);
+}
+
+#search-input:focus {
+    outline: none;
+}
+
+.search-btn {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 22px;
+    background: var(--accent-amber);
+    color: #1B1404;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.search-btn:hover {
+    filter: brightness(1.08);
+}
+
+.search-btn:active {
+    transform: translateY(1px);
+}
+
+.search-filters {
+    display: flex;
+    gap: 18px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.filter-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+}
+
+.filter-field select {
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.filter-field select:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+}
+
+/* ------------------------------------------------------------
+   Search meta line
+   ------------------------------------------------------------ */
+.search-meta {
+    min-height: 1.2em;
+    margin: 18px 2px 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------
+   Results area — states: idle / loading / error / empty / list
+   ------------------------------------------------------------ */
+.results-area {
+    margin: 18px 0 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.state-panel {
+    border: 1px dashed var(--hairline-strong);
+    border-radius: var(--radius-lg);
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--ink-muted);
+}
+
+.state-panel .state-emoji {
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.state-panel.state-error {
+    border-color: rgba(255, 139, 139, 0.4);
+    color: var(--accent-danger);
+}
+
+.state-panel strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+}
+
+/* Loading skeleton */
+.skeleton-card {
+    height: 108px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+        100deg,
+        var(--bg-surface) 30%,
+        var(--bg-elevated) 50%,
+        var(--bg-surface) 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ------------------------------------------------------------
+   Result card
+   ------------------------------------------------------------ */
+.result-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--bg-surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.result-card:hover {
+    border-color: var(--hairline-strong);
+    transform: translateY(-1px);
+}
+
+/* "Match gauge" — vòng cung mức độ tương đồng, là chi tiết signature
+   của thiết kế: thay cho badge "92%" phẳng, vẽ thành 1 vòng radar nhỏ. */
+.match-gauge {
+    --pct: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: conic-gradient(
+        var(--accent-cyan) calc(var(--pct) * 1%),
+        rgba(241, 241, 236, 0.08) 0
+    );
+}
+
+.match-gauge::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+}
+
+.match-gauge-value {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+}
+
+.result-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.badge-source {
+    color: var(--accent-amber);
+    background: var(--accent-amber-soft);
+    border: 1px solid rgba(255, 182, 72, 0.3);
+}
+
+.result-title {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.18rem;
+    line-height: 1.32;
+}
+
+.result-title a {
+    color: var(--ink-primary);
+}
+
+.result-title a:hover {
+    color: var(--accent-cyan);
+    text-decoration: none;
+}
+
+.result-meta {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+.result-meta .dot {
+    margin: 0 6px;
+    opacity: 0.6;
+}
+
+.result-snippet {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 22px 0 40px;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .search-bar {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+    }
+
+    #search-input {
+        width: 100%;
+        order: 1;
+    }
+
+    .search-icon {
+        order: 0;
+    }
+
+    .search-btn {
+        order: 2;
+        width: 100%;
+        margin-top: 4px;
+        padding: 12px 0;
+    }
+
+    .result-card {
+        flex-direction: column;
+    }
+
+    .match-gauge {
+        align-self: flex-start;
+    }
+}
+
+/* ------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

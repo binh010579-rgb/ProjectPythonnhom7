@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NewsSemanticSearch · Tìm kiếm tin tức ngữ nghĩa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <span class="brand-mark-dot"></span>
+                </span>
+                <div class="brand-text">
+                    <h1 class="brand-title">NewsSemantic<span>Search</span></h1>
+                    <p class="brand-subtitle">
+                        Tìm theo ý nghĩa, không chỉ theo từ khoá ·
+                        <span id="corpus-count">đang tải dữ liệu…</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-panel" aria-label="Tìm kiếm tin tức">
+            <form id="search-form" class="search-form" autocomplete="off">
+                <div class="search-bar">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <input
+                        type="text"
+                        id="search-input"
+                        name="q"
+                        placeholder="Hỏi bằng ý của bạn, ví dụ: “vì sao giá chip nhớ tăng”…"
+                        required
+                        aria-label="Câu hỏi hoặc từ khoá tìm kiếm"
+                    />
+                    <button type="submit" id="search-btn" class="search-btn">
+                        Tìm kiếm
+                    </button>
+                </div>
+
+                <div class="search-filters">
+                    <label class="filter-field">
+                        <span>Nguồn</span>
+                        <select id="source-filter" name="nguon">
+                            <option value="">Tất cả nguồn</option>
+                            {% for s in sources %}
+                            <option value="{{ s }}">{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <label class="filter-field">
+                        <span>Số kết quả</span>
+                        <select id="topk-select" name="top_k">
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                        </select>
+                    </label>
+                </div>
+            </form>
+        </section>
+
+        <p id="search-meta" class="search-meta" aria-live="polite"></p>
+
+        <section id="results-area" class="results-area" aria-live="polite">
+            <!-- Trạng thái idle / loading / lỗi / kết quả được render bằng script.js -->
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                FastAPI · ChromaDB · sentence-transformers/all-MiniLM-L6-v2 —
+                demo tìm kiếm tin tức ngữ nghĩa.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
